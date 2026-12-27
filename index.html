@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shafiq web — Local &amp; UK/EU Demos</title>
+    <style>
+        :root {
+            --bg: #0f131a;
+            --surface: #171d28;
+            --card: #1f2735;
+            --text: #f2f5f9;
+            --muted: #a8b3c4;
+            --accent: #4ea8de;
+            --border: rgba(255, 255, 255, 0.12);
+            --wa: #25d366;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.55;
+            padding: 28px 16px 56px;
+        }
+
+        .wrap {
+            max-width: 980px;
+            margin: 0 auto;
+        }
+
+        .hero {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 28px 24px;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-size: 0.78rem;
+            color: var(--accent);
+            background: rgba(78, 168, 222, 0.14);
+            border: 1px solid rgba(78, 168, 222, 0.35);
+            padding: 4px 10px;
+            border-radius: 999px;
+            margin-bottom: 12px;
+        }
+
+        h1 {
+            font-size: clamp(1.7rem, 4vw, 2.3rem);
+            margin-bottom: 8px;
+        }
+
+        .bio {
+            color: var(--muted);
+            max-width: 68ch;
+            margin-bottom: 18px;
+        }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            color: var(--text);
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 10px 16px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.92rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #081018;
+            border-color: transparent;
+        }
+
+        .btn-wa {
+            background: var(--wa);
+            color: #07160d;
+            border-color: transparent;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+
+        .market {
+            font-size: 0.74rem;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 6px;
+        }
+
+        .card h2 {
+            font-size: 1.15rem;
+            margin-bottom: 6px;
+        }
+
+        .card p {
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        .meta {
+            font-size: 0.82rem;
+            color: var(--muted);
+            margin-top: 10px;
+        }
+
+        .footer {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 18px 22px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .footer strong {
+            color: var(--text);
+        }
+
+        .footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer a.wa-link {
+            color: var(--wa);
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <section class="hero">
+            <span class="tag">Mobile-First Web &amp; Conversion Demos</span>
+            <h1 id="devName">Shafiq web</h1>
+            <p class="bio" id="devBio"></p>
+            <div class="actions">
+                <a class="btn btn-primary" id="contactBtn" href="#contact">Contact / Enquiry</a>
+                <a class="btn btn-wa" id="whatsappBtn" target="_blank" rel="noopener">WhatsApp</a>
+                <a class="btn" id="githubBtn" target="_blank" rel="noopener">GitHub</a>
+            </div>
+        </section>
+
+        <section class="grid" id="projectGrid"></section>
+
+        <footer class="footer" id="contact">
+            <div><strong>Direct Contact:</strong> <span id="contactText"></span></div>
+            <div><strong>WhatsApp:</strong> <a class="wa-link" id="footerWhatsapp" target="_blank" rel="noopener"></a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const CONFIG = {
+            name: "Shafiq web",
+            bio: "Mobile-first websites by Shafiq - QR menus, WhatsApp ordering, and UK/EU conversion demos.",
+            github: "https://github.com/shafiqmakhdoom678-cell",
+            contactHref: "mailto:makhdoomshafiq2021@gmail.com",
+            contactLabel: "makhdoomshafiq2021@gmail.com (Text / Async Updates)",
+            whatsappHref: "https://wa.me/923421237032?text=Hi%20Shafiq%2C%20I%20saw%20Shafiq%20Web",
+            whatsappLabel: "+92 342 1237032"
+        };
+
+        const PROJECTS = [
+            {
+                market: "Pakistan · Live Local Build",
+                title: "Sarai Sultan Restaurant",
+                summary: "Full menu with category filters, size/weight variants, auto-play promo loop, and WhatsApp order cart.",
+                stack: "HTML · CSS · JS · QR Menu",
+                url: "https://shafiqmakhdoom678-cell.github.io/sultan-resturent-site/"
+            },
+            {
+                market: "Pakistan · Dual-Service Build",
+                title: "Anser Mehar (Rent-a-Car & Property)",
+                summary: "Dual-tab showcase with promo videos, booking/visit inquiries, and print-ready QR access.",
+                stack: "Mobile-First · Video Loops · CTA",
+                url: "https://shafiqmakhdoom678-cell.github.io/Mehar-site/"
+            },
+            {
+                market: "UK / EU Demo · Sample",
+                title: "UK Car Hire & Property Concept (£)",
+                summary: "Converted demo using British English, £ pricing, clear trust blocks, and quote enquiry flow.",
+                stack: "UK Layout · Enquiry UX · Responsive",
+                url: "https://shafiqmakhdoom678-cell.github.io/Uk-car-site/"
+            }
+        ];
+
+        document.getElementById("devName").textContent = CONFIG.name;
+        document.getElementById("devBio").textContent = CONFIG.bio;
+        document.getElementById("githubBtn").href = CONFIG.github;
+        document.getElementById("contactBtn").href = CONFIG.contactHref;
+        document.getElementById("contactText").textContent = CONFIG.contactLabel;
+
+        const waBtn = document.getElementById("whatsappBtn");
+        const footerWa = document.getElementById("footerWhatsapp");
+        if (waBtn) waBtn.href = CONFIG.whatsappHref;
+        if (footerWa) {
+            footerWa.href = CONFIG.whatsappHref;
+            footerWa.textContent = CONFIG.whatsappLabel;
+        }
+
+        const grid = document.getElementById("projectGrid");
+        if (grid) {
+            grid.innerHTML = PROJECTS.map((p) => `
+        <article class="card">
+          <div>
+            <div class="market">${p.market}</div>
+            <h2>${p.title}</h2>
+            <p>${p.summary}</p>
+            <div class="meta">${p.stack}</div>
+          </div>
+          <div class="actions">
+            <a class="btn btn-primary" href="${p.url}" target="_blank" rel="noopener">Open Live Demo</a>
+          </div>
+        </article>
+      `).join("");
+        }
+    </script>
+</body>
+
+</html>
